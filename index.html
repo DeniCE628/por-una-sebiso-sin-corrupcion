@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POR UNA SEBISO SIN CORRUPCIÓN | Día internacional contra la corrupción</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="tzuhu-watermark" aria-hidden="true">
+    <span class="tzuhu-star"></span>
+    <span class="tzuhu-star"></span>
+    <span class="tzuhu-star"></span>
+    <span class="tzuhu-star"></span>
+    <span class="tzuhu-star"></span>
+    <span class="tzuhu-star"></span>
+    <span class="tzuhu-star"></span>
+    <span class="tzuhu-star"></span>
+    <span class="tzuhu-star"></span>
+  </div>
+  <header class="game-header">
+    <img class="header-logo" alt="Bienestar · Secretaría de Bienestar e Inclusión Social" src="assets/imagenes/logo-bienestar.png">
+    <h1>POR UNA SEBISO SIN CORRUPCIÓN</h1>
+    <div class="subtitle">SEBISO · Día internacional contra la corrupción</div>
+  </header>
+
+  <div id="game-container" class="menu">
+    <canvas id="game" width="800" height="330"></canvas>
+    <div id="ui">
+      <div id="ui-left">
+        <div>Puntos: <span class="arcade-score"><span id="score">0000</span> / <span id="goal">1500</span></span></div>
+        <div id="lives">❤️ ❤️ ❤️</div>
+        <div id="player-name-ui" style="font-size:0.9rem; opacity:0.9;"></div>
+      </div>
+      <div>Récord: <span id="hi-score" class="arcade-score">0000</span></div>
+    </div>
+    <div id="message"></div>
+
+    <form id="overlay" aria-labelledby="overlay-title">
+      <canvas id="result-player" width="240" height="352" role="img" hidden></canvas>
+      <p id="result-name" hidden></p>
+      <h2 id="overlay-title" class="start-title">¡Corre por la Integridad!</h2>
+      <p id="overlay-text">
+        Ingresa tu nombre, elige personaje y llega a la meta evitando la corrupción.
+      </p>
+      <button id="how-to-btn" type="button" aria-haspopup="dialog">Cómo jugar</button>
+
+      <div class="name-row">
+        <input type="text" id="name-input" aria-label="Nombre" placeholder="Escribe tu nombre" maxlength="80" autocomplete="name" required>
+      </div>
+
+      <div class="gender-row" id="gender-row">
+        <button class="gender-btn selected" type="button" aria-pressed="true" data-gender="mujer" id="btn-mujer">Mujer</button>
+        <button class="gender-btn" type="button" aria-pressed="false" data-gender="hombre" id="btn-hombre">Hombre</button>
+        <button class="gender-btn" type="button" aria-pressed="false" data-gender="sin-declarar">Prefiero no decirlo</button>
+      </div>
+
+      <section class="character-options" id="character-options" aria-label="Vestidor del personaje">
+        <div class="character-stage">
+          <canvas id="character-preview" width="240" height="352" role="img" aria-label="Vista previa del personaje"></canvas>
+        </div>
+        <div class="character-inventory">
+          <div class="character-categories" role="group" aria-label="Categorías del vestidor">
+            <button type="button" aria-controls="options-hair" aria-pressed="true">Cabello</button>
+            <button type="button" aria-controls="options-skin" aria-pressed="false">Piel</button>
+            <button type="button" aria-controls="options-accessories" aria-pressed="false">Accesorios</button>
+          </div>
+          <div id="options-hair" class="character-groups">
+            <fieldset class="character-items">
+              <legend>Largo</legend>
+              <label class="character-item">
+                <input type="radio" name="hair" value="default" checked>
+                <span class="character-card">
+                  <canvas class="hair-preview" width="240" height="232" aria-hidden="true"></canvas>
+                  Original
+                </span>
+              </label>
+              <label class="character-item">
+                <input type="radio" name="hair" value="short">
+                <span class="character-card">
+                  <canvas class="hair-preview" width="240" height="232" aria-hidden="true"></canvas>
+                  Corto
+                </span>
+              </label>
+              <label class="character-item">
+                <input type="radio" name="hair" value="medium">
+                <span class="character-card">
+                  <canvas class="hair-preview" width="240" height="232" aria-hidden="true"></canvas>
+                  Medio
+                </span>
+              </label>
+              <label class="character-item">
+                <input type="radio" name="hair" value="long">
+                <span class="character-card">
+                  <canvas class="hair-preview" width="240" height="232" aria-hidden="true"></canvas>
+                  Largo
+                </span>
+              </label>
+            </fieldset>
+            <fieldset class="character-items">
+              <legend>Color de cabello</legend>
+              <label class="character-item">
+                <input type="radio" name="hairColor" value="default" checked>
+                <span class="character-card">
+                  <span class="skin-swatch hair-swatch-original" aria-hidden="true"></span>
+                  Original
+                </span>
+              </label>
+              <label class="character-item">
+                <input type="radio" name="hairColor" value="#17141a">
+                <span class="character-card">
+                  <span class="skin-swatch" style="--tone: #17141a" aria-hidden="true"></span>
+                  Negro
+                </span>
+              </label>
+              <label class="character-item">
+                <input type="radio" name="hairColor" value="#65402e">
+                <span class="character-card">
+                  <span class="skin-swatch" style="--tone: #65402e" aria-hidden="true"></span>
+                  Castaño
+                </span>
+              </label>
+              <label class="character-item">
+                <input type="radio" name="hairColor" value="#d6a752">
+                <span class="character-card">
+                  <span class="skin-swatch" style="--tone: #d6a752" aria-hidden="true"></span>
+                  Rubio
+                </span>
+              </label>
+              <label class="character-item">
+                <input type="radio" name="hairColor" value="#a64831">
+                <span class="character-card">
+                  <span class="skin-swatch" style="--tone: #a64831" aria-hidden="true"></span>
+                  Pelirrojo
+                </span>
+              </label>
+              <label class="character-item">
+                <input type="radio" name="hairColor" value="#aeb1bc">
+                <span class="character-card">
+                  <span class="skin-swatch" style="--tone: #aeb1bc" aria-hidden="true"></span>
+                  Gris
+                </span>
+              </label>
+              <label class="character-item">
+                <input type="radio" name="hairColor" value="#8c4aab">
+                <span class="character-card">
+                  <span class="skin-swatch" style="--tone: #8c4aab" aria-hidden="true"></span>
+                  Morado
+                </span>
+              </label>
+              <label class="character-item">
+                <input type="radio" name="hairColor" value="#296593">
+                <span class="character-card">
+                  <span class="skin-swatch" style="--tone: #296593" aria-hidden="true"></span>
+                  Azul
+                </span>
+              </label>
+            </fieldset>
+          </div>
+          <fieldset id="options-skin" class="character-items" hidden>
+            <legend class="character-legend">Piel</legend>
+            <label class="character-item">
+              <input type="radio" name="skin" value="#f5cdb2" aria-label="Claro">
+              <span class="character-card">
+                <span class="skin-swatch" style="--tone: #f5cdb2" aria-hidden="true"></span>
+              </span>
+            </label>
+            <label class="character-item">
+              <input type="radio" name="skin" value="#e0b090" checked aria-label="Intermedio">
+              <span class="character-card">
+                <span class="skin-swatch" style="--tone: #e0b090" aria-hidden="true"></span>
+              </span>
+            </label>
+            <label class="character-item">
+              <input type="radio" name="skin" value="#ba815d" aria-label="Moreno">
+              <span class="character-card">
+                <span class="skin-swatch" style="--tone: #ba815d" aria-hidden="true"></span>
+              </span>
+            </label>
+            <label class="character-item">
+              <input type="radio" name="skin" value="#8e553e" aria-label="Moreno oscuro">
+              <span class="character-card">
+                <span class="skin-swatch" style="--tone: #8e553e" aria-hidden="true"></span>
+              </span>
+            </label>
+            <label class="character-item">
+              <input type="radio" name="skin" value="#613c30" aria-label="Oscuro">
+              <span class="character-card">
+                <span class="skin-swatch" style="--tone: #613c30" aria-hidden="true"></span>
+              </span>
+            </label>
+          </fieldset>
+          <div id="options-accessories" class="character-groups" hidden>
+            <fieldset class="character-items">
+              <legend>Gorro</legend>
+              <label class="character-item">
+                <input type="radio" name="hat" value="none">
+                <span class="character-card">
+                  <span class="accessory-icon hat-none" aria-hidden="true"></span>
+                  Sin gorro
+                </span>
+              </label>
+              <label class="character-item">
+                <input type="radio" name="hat" value="christmas" checked>
+                <span class="character-card">
+                  <span class="accessory-icon hat-christmas" aria-hidden="true"></span>
+                  Navideño
+                </span>
+              </label>
+              <label class="character-item">
+                <input type="radio" name="hat" value="wine-cap">
+                <span class="character-card">
+                  <span class="accessory-icon hat-wine-cap" aria-hidden="true"></span>
+                  Gorra rojo vino
+                </span>
+              </label>
+            </fieldset>
+            <fieldset class="character-items">
+              <legend>Lentes</legend>
+              <label class="character-item">
+                <input type="radio" name="glasses" value="none" checked>
+                <span class="character-card">
+                  <span class="accessory-icon glasses-none" aria-hidden="true"></span>
+                  Sin lentes
+                </span>
+              </label>
+              <label class="character-item">
+                <input type="radio" name="glasses" value="round">
+                <span class="character-card">
+                  <span class="accessory-icon glasses-round" aria-hidden="true"></span>
+                  Redondos
+                </span>
+              </label>
+              <label class="character-item">
+                <input type="radio" name="glasses" value="square">
+                <span class="character-card">
+                  <span class="accessory-icon glasses-square" aria-hidden="true"></span>
+                  Cuadrados
+                </span>
+              </label>
+            </fieldset>
+            <fieldset class="character-items">
+              <legend>Credencial</legend>
+              <label class="character-item">
+                <input type="radio" name="badge" value="off" checked>
+                <span class="character-card">
+                  <span class="accessory-icon badge-icon badge-off" aria-hidden="true"></span>
+                  Sin credencial
+                </span>
+              </label>
+              <label class="character-item">
+                <input type="radio" name="badge" value="on">
+                <span class="character-card">
+                  <span class="accessory-icon badge-icon badge-on" aria-hidden="true"></span>
+                  Con credencial
+                </span>
+              </label>
+            </fieldset>
+          </div>
+        </div>
+      </section>
+
+       <button id="start-btn" type="submit">Comenzar</button>
+    </form>
+  </div>
+  <button id="jump-btn" type="button" hidden>Saltar</button>
+  <dialog id="how-to-dialog" aria-labelledby="how-to-title">
+    <h2 id="how-to-title">Cómo jugar</h2>
+    <p>Tienes <strong>3 vidas</strong>. Para saltar, presiona <strong>Espacio</strong> o <strong>↑</strong>, haz clic en la pista o usa el botón <strong>Saltar</strong>.</p>
+    <form method="dialog">
+      <button autofocus>Entendido</button>
+    </form>
+  </dialog>
+
+  <footer>
+    Gobierno del Estado de Hidalgo · Secretaría de Bienestar e Inclusión Social
+  </footer>
+
+  <script src="js/juego.js"></script>
+</body>
+</html>
